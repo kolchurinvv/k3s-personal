@@ -1,0 +1,24 @@
+{
+  "$declared": {
+    "flake-utils": "github:numtide/flake-utils",
+    "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable"
+  },
+  "flake-utils": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "flake-utils",
+    "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+    "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+    "lastModified": 1731533236,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "173d0ad7a974f8543a9ab01d2271b2e290341b33",
+    "narHash": "sha256-ORvqDbb/LYxiJljGIejapjkc/kJbVote2N1WSb9W45I=",
+    "lastModified": 1781229721,
+    "public": true
+  }
+}

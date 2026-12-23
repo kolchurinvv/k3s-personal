@@ -1,12 +1,13 @@
 {
   description = "k3s Migration — cluster ops toolkit";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs = { self, nixpkgs, flake-utils }:
+  # Inputs are pinned by tack: .tack/pins.toml declares them, .tack/pins.lock.json
+  # locks them. `tack look` shows what's newer upstream, `tack update` bumps.
+  outputs = { self, ... }@args:
+    let
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      inherit (inputs) nixpkgs flake-utils;
+    in
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };

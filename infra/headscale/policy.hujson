@@ -1,4 +1,4 @@
-  // Cluster tailnet policy (Headscale 0.29.7, file mode).
+  // Cluster tailnet policy (Headscale 0.29.9, file mode).
   // Source of truth lives here; installed at /etc/headscale/policy.hujson.
   //
   // With no policy, Headscale allows all traffic. A policy makes it deny-by-default,

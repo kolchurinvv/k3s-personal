@@ -32,7 +32,7 @@ its volume on a read-only root filesystem.
 
 **Done:**
 - **Phase 0** — `webui.db` (159 MB, 109 chats) backed up to `~/backups/`. Pihole config inventoried: 2 adlists (StevenBlack + kboghdady youtube), no custom DNS/CNAMEs; `pihole.toml` saved.
-- **Phase 1** — Headscale live on hetzner at `https://headscale.kolchurin.dev` (Caddy auto-TLS, user `liminor` = id 1). `/health` returns `{"status":"pass"}`. Installed as v0.28.0; **upgraded to v0.29.7 in Nov 2026 (#4)** as the first step of the raspberry-tunnel setup — see *Second Headscale* below. Its ACL policy is now versioned in `infra/headscale/policy.hujson` (file mode, installed at `/etc/headscale/policy.hujson`): user-owned nodes stay any-to-any, `tag:ci` (the ephemeral PR-preview runners) reaches only `ovh-s0:6443`, and the policy's `tests` guard the API, kubelet (10250) and flannel VXLAN (udp 8472) paths, so a reload that would break the cluster is rejected.
+- **Phase 1** — Headscale live on hetzner at `https://headscale.kolchurin.dev` (Caddy auto-TLS, user `liminor` = id 1). `/health` returns `{"status":"pass"}`. Installed as v0.28.0; **upgraded to v0.29.7 in Nov 2026 (#4)** as the first step of the raspberry-tunnel setup — see *Second Headscale* below — and **to v0.29.9 on 2026-12-23**, because versions before 0.29.8 broke tunnels between Tailscale 1.106+ clients and older ones. Its ACL policy is now versioned in `infra/headscale/policy.hujson` (file mode, installed at `/etc/headscale/policy.hujson`): user-owned nodes stay any-to-any, `tag:ci` (the ephemeral PR-preview runners) reaches only `ovh-s0:6443`, and the policy's `tests` guard the API, kubelet (10250) and flannel VXLAN (udp 8472) paths, so a reload that would break the cluster is rejected.
 - **Phase 2** — All 6 nodes on the mesh (see IP table below).
 - **Phase 3 (interim Pihole DNS) — SKIPPED.** Folded into the cluster-Pihole step.
 - **ovh-s0 hardening** — confirmed the "DDoS" was OOM. Resolved structurally: ovh-s0 reinstalled fresh (Debian 13), RC moved off it entirely.
@@ -130,7 +130,7 @@ Each phase: **Goal / Why / Steps / Verify**. Proven commands from this session a
 Backed up `webui.db`; inventoried Pihole (2 adlists, no custom DNS).
 
 ### ✅ Phase 1 — Headscale on hetzner — DONE
-Headscale v0.28.0 (upgraded to v0.29.7 in Nov 2026, #4) + Caddy auto-TLS at `headscale.kolchurin.dev`. Caddyfile is *only* the site block (no `:80` wrapper, no nesting):
+Headscale v0.28.0 (upgraded to v0.29.7 in Nov 2026, #4, then v0.29.9 in Dec 2026) + Caddy auto-TLS at `headscale.kolchurin.dev`. Caddyfile is *only* the site block (no `:80` wrapper, no nesting):
 ```
 headscale.kolchurin.dev { reverse_proxy 127.0.0.1:8080 }
 ```
